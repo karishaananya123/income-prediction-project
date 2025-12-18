@@ -1,0 +1,19 @@
+version: '3'
+services:
+  fastapi-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    container_name: fastapi-backend
+
+  streamlit-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    ports:
+      - "8501:8501"
+    container_name: streamlit-frontend
+    depends_on:
+      - fastapi-app
